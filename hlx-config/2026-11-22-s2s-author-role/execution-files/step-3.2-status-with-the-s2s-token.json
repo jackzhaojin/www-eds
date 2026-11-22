@@ -1,0 +1,17 @@
+{
+  "webPath": "/drafts/2026-11-17-multiplayer/summit-live",
+  "preview": {
+    "permissions": [
+      "delete",
+      "delete-forced",
+      "list",
+      "read",
+      "write"
+    ]
+  },
+  "live": {
+    "permissions": [
+      "read"
+    ]
+  }
+}

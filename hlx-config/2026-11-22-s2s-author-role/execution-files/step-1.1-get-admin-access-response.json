@@ -1,0 +1,8 @@
+{
+  "role": {
+    "admin": [
+      "<Jack's Adobe ID email>"
+    ]
+  },
+  "requireAuth": "auto"
+}
