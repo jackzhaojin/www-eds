@@ -329,6 +329,14 @@
   margin-bottom: 0;
 }
 
+/* Everything else in a chapter (explainers, code, chips, links, tabs, timelines, text) keeps to
+   the same 1200px column, so nothing runs edge to edge on a wide screen. The section's
+   background still bleeds; only the content is capped. */
+.portfolio main > .section.chapter > div:not(.showcase-wrapper, .frame-wrapper, .cards-wrapper, .carousel-wrapper, .divider-wrapper) {
+  max-width: var(--max);
+  margin-inline: auto;
+}
+
 /* ---------- scroll progress (under the header) ---------- */
 .portfolio .scroll-progress {
   position: absolute;
