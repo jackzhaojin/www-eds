@@ -158,6 +158,63 @@
   text-decoration-thickness: 1px;
 }
 
+/* adaptive: one image per screen and theme. The two properties say which theme is showing, and the
+   screen rules pick the image that serves it; an image that serves both themes always shows. */
+.figure.adaptive {
+  --figure-light: block;
+  --figure-dark: none;
+}
+
+[data-theme="dark"] .figure.adaptive {
+  --figure-light: none;
+  --figure-dark: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"], [data-theme="dark"]) .figure.adaptive {
+    --figure-light: none;
+    --figure-dark: block;
+  }
+}
+
+.figure.adaptive .figure-view {
+  display: none;
+}
+
+.figure.adaptive .figure-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 700px) {
+  .figure.adaptive .figure-view[data-for~="desktop-light"] {
+    display: var(--figure-light);
+  }
+
+  .figure.adaptive .figure-view[data-for~="desktop-dark"] {
+    display: var(--figure-dark);
+  }
+
+  .figure.adaptive .figure-view[data-for~="desktop-light"][data-for~="desktop-dark"] {
+    display: block;
+  }
+}
+
+@media (width < 700px) {
+  .figure.adaptive .figure-view[data-for~="phone-light"] {
+    display: var(--figure-light);
+  }
+
+  .figure.adaptive .figure-view[data-for~="phone-dark"] {
+    display: var(--figure-dark);
+  }
+
+  .figure.adaptive .figure-view[data-for~="phone-light"][data-for~="phone-dark"] {
+    display: block;
+  }
+}
+
 /* Page theme board-mat (two articles): in the dark theme the white whiteboard images sit on a
    dark mat with a hairline frame, slightly dimmed, so they don't glare. */
 :root[data-theme="dark"] .board-mat .figure.board .figure-frame {

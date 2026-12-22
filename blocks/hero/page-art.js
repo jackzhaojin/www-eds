@@ -25,6 +25,15 @@ export default function paintArt(hero, kind) {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var visible = true, raf = 0, previous = 0, elapsed = 0;
   var width = 0, height = 0, cx = 0, cy = 0, radius = 0, boxes = [], colors = [];
+  // A block authored after the hero in its section (the certifications map) sits on this canvas:
+  // the art fades out over FADE px above it, instead of being cut off by it.
+  var FADE = 90;
+  function followingTop(top) {
+    var after = Array.from(hero.children).filter(function (el) {
+      return el !== canvas && !el.querySelector('.hero') && el.getBoundingClientRect().height;
+    });
+    return after.length ? after[0].getBoundingClientRect().top - top : 0;
+  }
 
   function readColors() {
     var styles = getComputedStyle(hero);
@@ -194,6 +203,16 @@ export default function paintArt(hero, kind) {
     mask.setTransform(dpr, 0, 0, dpr, 0, 0);
     mask.fillStyle = '#000';
     boxes.forEach(function (b) { mask.fillRect(b.x - 3, b.y - 3, b.w + 6, b.h + 6); });
+    var stop = followingTop(rect.top);
+    if (stop > 0) {
+      var fade = mask.createLinearGradient(0, stop - FADE, 0, stop);
+      fade.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      fade.addColorStop(1, '#000');
+      mask.fillStyle = fade;
+      mask.fillRect(0, stop - FADE, width, FADE);
+      mask.fillStyle = '#000';
+      mask.fillRect(0, stop, width, height - stop);
+    }
     paint(elapsed);
   }
   // One resize per frame at most, and only when the hero's size changed or the fonts moved its text.

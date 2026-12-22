@@ -24,6 +24,7 @@ The other docs in this repo have different jobs:
 | [theming.md](theming.md) | brands and appearances: the three tiers of tokens, how a page takes the Adobe brand through its metadata, why every block follows, and how that is checked |
 | [remote-widget.md](remote-widget.md) | the remote widget: an app from another repo running in a page with one authored link, its registry, the app pages under `/apps/`, and Same Page's phone app and big screen |
 | [layout.md](layout.md) | the content column: section backgrounds bleed, content stays 1280px (1200px on portfolio pages) on any screen, and the width check that holds it |
+| [adaptive-images.md](adaptive-images.md) | One figure with up to four images: desktop and phone, light and dark |
 
 If you read one, read [edge-rendering.md](edge-rendering.md). If you read them all, go in the order above.
 
