@@ -110,11 +110,17 @@ if (github) {
 }
 
 console.log(`6. search engines: ${indexable ? 'indexable (no x-robots-tag)' : 'noindex on every response'}`);
-for (const path of ['/', pages.find((p) => p.startsWith('/writing/2')) || '/writing/', `/${PROJECT_SITES[0]}/`, '/llms.txt']) {
+for (const path of ['/', pages.find((p) => p.startsWith('/writing/2')) || '/writing/', '/bruce-play-ten/', '/ai-sandbox/', '/llms.txt']) {
   // eslint-disable-next-line no-await-in-loop
   const res = await get(path);
   const tag = res.headers.get('x-robots-tag');
   line(indexable ? !tag : /noindex/.test(tag || ''), path, tag || 'none');
+}
+// On www but not for search results (NOT_FOR_SEARCH in src/routes.mjs): noindex on every host.
+for (const path of ['/adapt-to-2026-demo/', '/adapt-to-2026-demo/articles/kilimanjaro.html', '/widgets/writing-filter/writing-filter.html', '/writing-index.json']) {
+  // eslint-disable-next-line no-await-in-loop
+  const tag = (await get(path)).headers.get('x-robots-tag');
+  line(/noindex/.test(tag || ''), `${path} hidden from search`, tag || 'none');
 }
 
 console.log(failed ? `check-host: FAIL (${failed})` : 'check-host: PASS');

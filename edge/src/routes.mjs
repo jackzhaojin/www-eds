@@ -121,15 +121,28 @@ export function pageCache(res, pathname) {
  * (`if (req.url.path !~ "\.plain\.html$") { unset resp.http.X-Robots-Tag; }`). */
 const FRAGMENT = /\.plain\.html$/;
 
+/** On www but not for search results (Jack, 2026-12-28, after Search Console listed them): the
+ * adaptTo() 2026 demo site (made-up travel articles), the ai-sandbox's generated test apps (its
+ * front page stays), and the HTML and JSON the site's own scripts load. Links to them still work.
+ * They must stay crawlable: a crawler that robots.txt turns away never sees this header. */
+const NOT_FOR_SEARCH = [
+  /^\/adapt-to-2026-demo(\/|$)/,
+  /^\/ai-sandbox\/branches(\/|$)/,
+  /^\/widgets\/.+\.html$/,
+  /^\/(writing|portfolio|query)-index\.json$/,
+];
+
 /**
  * The robots header for this host: production (INDEXABLE "true") sends none, except on
- * fragments (.plain.html), every other host sends noindex, whatever its origin said.
+ * fragments (.plain.html) and the NOT_FOR_SEARCH paths, every other host sends noindex,
+ * whatever its origin said.
  * @param {Response} res The response to send
  * @param {{INDEXABLE?: string}} env Worker vars
  * @param {string} [pathname] The request path
  */
 export function robots(res, env, pathname = '') {
-  const indexable = env.INDEXABLE === 'true' && !FRAGMENT.test(pathname);
+  const indexable = env.INDEXABLE === 'true' && !FRAGMENT.test(pathname)
+    && !NOT_FOR_SEARCH.some((path) => path.test(pathname));
   const tag = res.headers.get('x-robots-tag');
   if (indexable ? !tag : tag === NOINDEX) return res;
   const out = new Response(res.body, res);

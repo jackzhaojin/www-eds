@@ -105,6 +105,19 @@ test('www: fragments (.plain.html) stay noindex, as on Adobe\'s CDN; pages and .
   assert.equal(md.headers.get('x-robots-tag'), null);
 });
 
+test('www: the demo site, generated test apps and script data are noindex; real pages are not', async () => {
+  const tag = async (path) => (await worker.fetch(get(`https://www.jackzhaojin.com${path}`), WWW, {})).headers.get('x-robots-tag');
+  for (const path of [
+    '/adapt-to-2026-demo', '/adapt-to-2026-demo/', '/adapt-to-2026-demo/index.html', '/adapt-to-2026-demo/articles/kilimanjaro.html',
+    '/ai-sandbox/branches/legacy-v2.2/projects/react/2026-03-29/1774808631099/', '/widgets/writing-filter/writing-filter.html',
+    '/writing-index.json', '/portfolio-index.json',
+  ]) assert.equal(await tag(path), 'noindex, nofollow', path);
+  for (const path of [
+    '/', '/writing/', '/certifications/', '/portfolio/content-factory/', '/adapt-to-2026-demo-notes/', '/ai-sandbox/', '/harness-v2-test/',
+    '/denison-2026-04-24/', '/bruce-play-ten/', '/widgets/writing-filter/writing-filter.js', '/sitemap.xml', '/robots.txt',
+  ]) assert.equal(await tag(path), null, path);
+});
+
 test('gh: every path is the GitHub Pages site from www, path and query kept, noindex', async () => {
   const res = await worker.fetch(get('https://gh.jackzhaojin.com/writing/?q=1'), GH, {});
   assert.equal(calls[0].url, 'https://www.jackzhaojin.com/writing/?q=1');

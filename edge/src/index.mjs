@@ -3,7 +3,7 @@
  * worker, edge/src/aem.mjs). The project-site check runs before any of the EDS logic, so project
  * sites keep their paths and query strings untouched. On the gh host (MODE "github") every path
  * is GitHub Pages. Every host but www answers noindex, and 404s its robots.txt and sitemaps; on
- * www the .plain.html fragments stay noindex.
+ * www the .plain.html fragments and a few paths not meant for search stay noindex.
  * Browsers keep EDS pages for 10 minutes (pageCache), however long the edge keeps them. A page
  * with a dynamic listing gets its rows and JSON-LD here (renderListings, src/listings.mjs).
  * With ARCHIVE_ORIGIN set (only if Adobe can't serve the site), the EDS paths come from the

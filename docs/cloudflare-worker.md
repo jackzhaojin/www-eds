@@ -64,7 +64,7 @@ flowchart TD
   nf --> rob
   ghsite --> rob
   pass --> rob
-  bc --> rob["robots header:<br/>noindex on every host but www"]
+  bc --> rob["robots header:<br/>noindex on every host but www,<br/>and on www's NOT_FOR_SEARCH paths"]
   rob --> res([Response])
 ```
 
@@ -115,6 +115,8 @@ Only www may be indexed. The Worker enforces that whatever the origin says.
 | eds, gh (and any other) | `X-Robots-Tag: noindex, nofollow` | `X-Robots-Tag: noindex, nofollow` | 404 |
 
 Fragments are the nav and footer, page bodies without a head that scripts load into every page. Adobe's own CDN keeps them out of search the same way. Adobe's worker drops Edge Delivery's own robots header (aem.live is always noindex), so the Worker sets it again per host.
+
+A few paths on www are `noindex, nofollow` too (since v1.8.5, `NOT_FOR_SEARCH` in `edge/src/routes.mjs`): the adaptTo() 2026 demo site (`/adapt-to-2026-demo/`, made-up travel articles that Google listed under Jack's name), the ai-sandbox's generated test apps (`/ai-sandbox/branches/`), the widgets' HTML and the index JSON files. Links to them still work. Don't also block them in robots.txt: a crawler that can't fetch a page never sees its noindex.
 
 ## Safety nets
 
